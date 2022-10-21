@@ -103,7 +103,7 @@ public class SElectrostatics {
 	 * 
 	 * @param r_S La position de la sph�re en m�tres (m).
 	 * @param R   Le rayon de la sph�re en m�tres (m).
-	 * @oaram Q La charge de la sph�re en coulombs (C).
+	 * @param Q La charge de la sph�re en coulombs (C).
 	 * @param r La position o� le champ �lectrique est �valu� en m�tre (m).
 	 * @return Le champ �lectrique g�n�r� par la sph�re (N/C).
 	 */
@@ -164,11 +164,10 @@ public class SElectrostatics {
 	public static SVector3d finiteRodElectricFieldOutsideAxis(SVector3d r_A, SVector3d r_B, double lambda, SVector3d r)
 			throws SUndefinedFieldException {
 		SVector3d vectorE;
-		SVector3d axis = r_B.substract(r_A).multiply(Math.pow((r_B.substract(r_A)).modulus(), -1));
+		SVector3d axisNormalize = r_B.substract(r_A).multiply(Math.pow((r_B.substract(r_A)).modulus(), -1)).normalize();
 		SVector3d vectorR_P_A = r_A.substract(r);
 		SVector3d vectorR_P_B = r_B.substract(r);
 
-		SVector3d axisNormalize = axis.normalize();
 		SVector3d normalizeVectorR_P_A = vectorR_P_A.normalize();
 		SVector3d normalizeVectorR_P_B = vectorR_P_B.normalize();
 
@@ -180,15 +179,12 @@ public class SElectrostatics {
 
 		SVector3d vectorN = vectorR_P_A.cross(axisNormalize);
 		double modulusVectorN = vectorN.modulus();
-		SVector3d normalizeVectorN = vectorN.normalize();
-		
-		normalizeVectorN = vectorN.multiply(Math.pow(modulusVectorN, -1));
-		
+		SVector3d normalizeVectorN = vectorN.multiply(Math.pow(modulusVectorN, -1)).normalize();
+				
 		SVector3d vectorR_T = vectorN.cross(axisNormalize);
 		double modulusVectorR_T = vectorR_T.modulus();
-		SVector3d normalizeVectorR_T = vectorR_T.normalize();
+		SVector3d normalizeVectorR_T = vectorR_T.multiply(Math.pow(modulusVectorR_T, -1)).normalize();
 		
-		normalizeVectorR_T = vectorR_T.multiply(Math.pow(modulusVectorR_T, -1));
 
 		double theta_A = (normalizeVectorR_T.cross(normalizeVectorR_P_A)).dot(normalizeVectorN);
 		double alphaA = Math.asin(theta_A);
@@ -218,7 +214,28 @@ public class SElectrostatics {
 	 * @return Le champ �lectrique.
 	 */
 	public static SVector3d finiteRodElectricField(SVector3d r_A, SVector3d r_B, double Q, SVector3d r) {
-		throw new SNoImplementationException();
+		SVector3d d_A = r.substract(r_A);
+		SVector3d d_B = r.substract(r_B);
+		SVector3d normalizeVectorD = d_A.multiply(Math.pow(d_A.modulus(), -1)).normalize();
+		double modulus_rA_rB = r_A.substract(r_B).modulus();
+		SVector3d E = null;
+		
+		if(SMath.nearlyZero(d_A.modulus()) || SMath.nearlyZero(d_B.modulus())) {
+			E = NO_ELECTRIC_FIELD;
+			
+		} else if(SMath.nearlyZero(r_B.modulus() - r_A.modulus())) {
+			E = sphereElectricField(r_A, 0, Q, r);
+			
+		} else if(SMath.nearlyEquals(d_A.dot(d_B) * (Math.pow(d_A.modulus() * d_B.modulus(), -1)), 1)) {
+			E = normalizeVectorD.multiply((k*Q)/(d_A.modulus() * d_B.modulus()));
+			
+		} else if(SMath.nearlyEquals(d_A.dot(d_B) * (Math.pow(d_A.modulus() * d_B.modulus(), -1)), -1)) {
+			E = NO_ELECTRIC_FIELD;
+			
+		}else if(d_A.dot(d_B) * (Math.pow(d_A.modulus() * d_B.modulus(), -1)) != 1) {
+			E = finiteRodElectricFieldOutsideAxis(r_A, r_B, Q/modulus_rA_rB, r);
+		}
+		return E;
 
 	}
 
