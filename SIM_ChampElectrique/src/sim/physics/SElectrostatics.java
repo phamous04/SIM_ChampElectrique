@@ -108,13 +108,13 @@ public class SElectrostatics {
 	 * @return Le champ �lectrique g�n�r� par la sph�re (N/C).
 	 */
 	public static SVector3d sphereElectricField(SVector3d r_S, double R, double Q, SVector3d r) {
-		SVector3d E;
-		SVector3d RS = r.substract(r_S);
-		double moduleRS = r.substract(r_S).modulus();
+		SVector3d vectorE;
+		SVector3d distance = r.substract(r_S);
+		double moduleDistance = r.substract(r_S).modulus();
 
-		if (R < (moduleRS)) {
-			E = RS.multiply(Math.pow(moduleRS, -3)).multiply(k * Q);
-			return E;
+		if (R < (moduleDistance)) {
+			vectorE = distance.multiply(Math.pow(moduleDistance, -3)).multiply(k * Q);
+			return vectorE;
 		} else {
 			return NO_ELECTRIC_FIELD;
 		}
@@ -132,13 +132,19 @@ public class SElectrostatics {
 	 * @throws SImpossibleNormalizationException Si l'axe de la tige ne peut par
 	 *                                           �tre normalis�.
 	 */
-	public static SVector3d infiniteRodElectricField(SVector3d r_R, SVector3d axis, double lambda, SVector3d r)
-			throws SImpossibleNormalizationException {
+	public static SVector3d infiniteRodElectricField(SVector3d r_R, SVector3d axis, double lambda, SVector3d r) {
 		// Faire la normalisation de l'axe de la tige.
 		axis = axis.normalize();
-
-		throw new SNoImplementationException();
-
+		SVector3d vectorE;
+		SVector3d vectorR_T = axis.cross(r.substract(r_R)).cross(axis);
+		double modulusVectorR_T = vectorR_T.modulus();
+		double k_lambda_on_R = k * lambda * Math.pow(modulusVectorR_T, -2);
+		if (SMath.nearlyZero(modulusVectorR_T)) {
+			return NO_ELECTRIC_FIELD;
+		} else {
+			vectorE = vectorR_T.multiply(2 * k_lambda_on_R);
+		}
+		return vectorE;
 	}
 
 	/**
@@ -156,9 +162,49 @@ public class SElectrostatics {
 	 *                                           d�fini.
 	 */
 	public static SVector3d finiteRodElectricFieldOutsideAxis(SVector3d r_A, SVector3d r_B, double lambda, SVector3d r)
-			throws SImpossibleNormalizationException, SUndefinedFieldException {
-		throw new SNoImplementationException();
+			throws SUndefinedFieldException {
+		SVector3d vectorE;
+		SVector3d axis = r_B.substract(r_A).multiply(Math.pow((r_B.substract(r_A)).modulus(), -1));
+		SVector3d vectorR_P_A = r_A.substract(r);
+		SVector3d vectorR_P_B = r_B.substract(r);
 
+		SVector3d axisNormalize = axis.normalize();
+		SVector3d normalizeVectorR_P_A = vectorR_P_A.normalize();
+		SVector3d normalizeVectorR_P_B = vectorR_P_B.normalize();
+
+		double modulusVectorR_P_A = vectorR_P_A.modulus();
+		double modulusVectorR_P_B = vectorR_P_B.modulus();
+
+		normalizeVectorR_P_A = vectorR_P_A.multiply(Math.pow(modulusVectorR_P_A, -1));
+		normalizeVectorR_P_B = vectorR_P_B.multiply(Math.pow(modulusVectorR_P_B, -1));
+
+		SVector3d vectorN = vectorR_P_A.cross(axisNormalize);
+		double modulusVectorN = vectorN.modulus();
+		SVector3d normalizeVectorN = vectorN.normalize();
+		
+		normalizeVectorN = vectorN.multiply(Math.pow(modulusVectorN, -1));
+		
+		SVector3d vectorR_T = vectorN.cross(axisNormalize);
+		double modulusVectorR_T = vectorR_T.modulus();
+		SVector3d normalizeVectorR_T = vectorR_T.normalize();
+		
+		normalizeVectorR_T = vectorR_T.multiply(Math.pow(modulusVectorR_T, -1));
+
+		double theta_A = (normalizeVectorR_T.cross(normalizeVectorR_P_A)).dot(normalizeVectorN);
+		double alphaA = Math.asin(theta_A);
+		double theta_B = (normalizeVectorR_T.cross(normalizeVectorR_P_B)).dot(normalizeVectorN);
+		double alphaB = Math.asin(theta_B);
+
+		if (SMath.nearlyZero(modulusVectorR_T)) {
+			throw new SUndefinedFieldException();
+		} else {
+			double E;
+			double k_lambda_on_R = k * lambda * Math.pow(modulusVectorR_T, -1);
+			E = (Math.sqrt(2)) * k_lambda_on_R * Math.sqrt(1 - Math.cos(alphaA - alphaB));
+			vectorE = axisNormalize.multiply(E * Math.sin((alphaA + alphaB) / 2))
+					.add(normalizeVectorR_T.multiply(E * Math.cos((alphaA + alphaB) / 2)));
+		}
+		return vectorE;
 	}
 
 	/**
@@ -191,24 +237,19 @@ public class SElectrostatics {
 	public static SVector3d infinitePlateElectricField(SVector3d r_P, SVector3d n_P, double sigma, SVector3d r) {
 		// Faire la normalisation de la normale � la surface de la plaque.
 		n_P = n_P.normalize();
-		double S;
-		SVector3d E = null;
-		SVector3d RP = r.substract(r_P);
-		double plaque = n_P.dot(RP);
-		
-		if (plaque > 0) {
-			S = 1;
-			E = n_P.multiply(S * sigma * Math.pow(2*EPSILON_ZERO, -1));
-		} else if (plaque < 0) {
-			S = -1;
-			E = n_P.multiply(S * sigma * Math.pow(2*EPSILON_ZERO, -1));
-		} else if (plaque == 0){
-			S = 0;
-			E = NO_ELECTRIC_FIELD;
-		}
-		
+		SVector3d vectorE;
+		SVector3d distance = r.substract(r_P);
+		double s = n_P.dot(distance);
 
-		return E;
+		if (SMath.nearlyZero(s)) {
+			return vectorE = NO_ELECTRIC_FIELD;
+		} else {
+			s = Math.signum(s);
+			vectorE = n_P.multiply(s * sigma * Math.pow(2 * EPSILON_ZERO, -1));
+		}
+
+		return vectorE;
+
 	}
 
 	/**

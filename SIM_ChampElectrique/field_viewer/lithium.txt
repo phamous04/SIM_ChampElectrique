@@ -1,4 +1,4 @@
-# Cette scène contient deux plaques et une sphère.
+# Cette scÃ¨ne contient deux plaques et une sphÃ¨re.
 
 camera
 

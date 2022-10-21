@@ -15,16 +15,16 @@ import sim.math.field.SUndefinedFieldException;
 import sim.util.SLog;
 
 /**
- * JUnit test permettant de valider les fonctionnalités de la classe <b>SElectrostatics</b>.
+ * JUnit test permettant de valider les fonctionnalitï¿½s de la classe <b>SElectrostatics</b>.
  * 
- * @author Simon Vézina
+ * @author Simon Vï¿½zina
  * @since 2017-06-02
  * @version 2022-09-10
  */
 public class SElectrostaticsTest {
 
   /**
-   * JUnit Test de la méthode <b>coulombLaw</b> afin de vérifier si le module de la force est adéquat.
+   * JUnit Test de la mï¿½thode <b>coulombLaw</b> afin de vï¿½rifier si le module de la force est adï¿½quat.
    */
   @Test
   public void coulombLawTest1()
@@ -42,14 +42,14 @@ public class SElectrostaticsTest {
       Assert.assertEquals(F, SElectrostatics.coulombLaw(Q, r_Q, q, r_q).modulus(), 0.001);       
       
       }catch(SNoImplementationException e){
-        SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void coulombLawTest1()");
+        SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void coulombLawTest1()");
       }
   }
   
   /**
-   * JUnit Test de la méthode <b>coulombLaw</b> dans le cas le plus simple où les charges sont 1 C et la distance est 1 m le long de l'axe x.
-   * Ce test simple permet de vérifier la définition de la source et la cible de la force.
-   * La chaque Q est à l'origine et la charque q est à (1,0,0).
+   * JUnit Test de la mï¿½thode <b>coulombLaw</b> dans le cas le plus simple oï¿½ les charges sont 1 C et la distance est 1 m le long de l'axe x.
+   * Ce test simple permet de vï¿½rifier la dï¿½finition de la source et la cible de la force.
+   * La chaque Q est ï¿½ l'origine et la charque q est ï¿½ (1,0,0).
    */
   @Test
   public void coulombLawTest2a() 
@@ -74,14 +74,14 @@ public class SElectrostaticsTest {
     Assert.assertEquals(new SVector3d(-1.0*F, 0.0, 0.0), SElectrostatics.coulombLaw(-1.0*Q, r_Q, q, r_q));  
     
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void coulombLawTest2a()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void coulombLawTest2a()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>coulombLaw</b> dans le cas le plus simple où les charges sont 1 C et la distance est 1 m le long de l'axe x.
-   * Ce test simple permet de vérifier la définition de la source et la cible de la force.
-   * La chaque Q est à (1,0,0) et la charque q est à l'origine.
+   * JUnit Test de la mï¿½thode <b>coulombLaw</b> dans le cas le plus simple oï¿½ les charges sont 1 C et la distance est 1 m le long de l'axe x.
+   * Ce test simple permet de vï¿½rifier la dï¿½finition de la source et la cible de la force.
+   * La chaque Q est ï¿½ (1,0,0) et la charque q est ï¿½ l'origine.
    */
   @Test
   public void coulombLawTest2b() 
@@ -106,13 +106,13 @@ public class SElectrostaticsTest {
     Assert.assertEquals(new SVector3d(F, 0.0, 0.0), SElectrostatics.coulombLaw(-1.0*Q, r_Q, q, r_q));  
     
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void coulombLawTest2b()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void coulombLawTest2b()");
     }
   }
 
   /**
-   * JUnit Test de la méthode <b>coulombLaw</b> dans le cas simple où les charges sont 1 C et la distance est 3 m le long de l'axe x.
-   * Ce test simple permet de vérifier si la distance entre les charges a été bien considérée.
+   * JUnit Test de la mï¿½thode <b>coulombLaw</b> dans le cas simple oï¿½ les charges sont 1 C et la distance est 3 m le long de l'axe x.
+   * Ce test simple permet de vï¿½rifier si la distance entre les charges a ï¿½tï¿½ bien considï¿½rï¿½e.
    */
   @Test
   public void coulombLawTest2c() 
@@ -134,17 +134,17 @@ public class SElectrostaticsTest {
     Assert.assertEquals(new SVector3d(-1.0*F, 0.0, 0.0), SElectrostatics.coulombLaw(-1.0*Q, r_Q, q, r_q));   
     
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void coulombLawTest2c()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void coulombLawTest2c()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>coulombLaw</b> dans le cas venant des notes de cours 203-NYB - Chapitre 1.2 (auteur Simon Vézina).
+   * JUnit Test de la mï¿½thode <b>coulombLaw</b> dans le cas venant des notes de cours 203-NYB - Chapitre 1.2 (auteur Simon Vï¿½zina).
    */
   @Test
   public void coulombLawTest3() 
   {
-    // Référence du test : http://profs.cmaisonneuve.qc.ca/svezina/nyb/note_nyb/NYB_XXI_Chap%201.2.pdf
+    // Rï¿½fï¿½rence du test : http://profs.cmaisonneuve.qc.ca/svezina/nyb/note_nyb/NYB_XXI_Chap%201.2.pdf
     
     try{
       
@@ -160,12 +160,12 @@ public class SElectrostaticsTest {
     Assert.assertEquals(expected.multiply(-1.0), SElectrostatics.coulombLaw(-1.0*QA, rQA, QB, rQB));    // avec Q change signe
     
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void coulombLawTest3()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void coulombLawTest3()");
     }
   }
    
   /**
-   * JUnit Test de la méthode <b>coulombLaw</b> dans un cas quelconque (backcoverage).
+   * JUnit Test de la mï¿½thode <b>coulombLaw</b> dans un cas quelconque (backcoverage).
    */
   @Test
   public void coulombLawTest4() 
@@ -183,12 +183,12 @@ public class SElectrostaticsTest {
     Assert.assertEquals(expected, SElectrostatics.coulombLaw(QA, rQA, QB, rQB));           
     
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void coulombLawTest4()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void coulombLawTest4()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>electricForce</b> dans un cas quelconque (backcoverage).
+   * JUnit Test de la mï¿½thode <b>electricForce</b> dans un cas quelconque (backcoverage).
    */
   @Test
   public void electricForceTest1() 
@@ -204,12 +204,12 @@ public class SElectrostaticsTest {
     Assert.assertEquals(expected, SElectrostatics.electricForce(q, E));           
     
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void electricForceTest1()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void electricForceTest1()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>particleElectricField</b> dans un cas quelconque (backcoverage).
+   * JUnit Test de la mï¿½thode <b>particleElectricField</b> dans un cas quelconque (backcoverage).
    */
   @Test
   public void particleElectricFieldTest1() 
@@ -229,12 +229,12 @@ public class SElectrostaticsTest {
     Assert.assertEquals(expected_2, SElectrostatics.particleElectricField(r_p, Q2, r));
     
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void particleElectricFieldTest1()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void particleElectricFieldTest1()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>particleElectricField</b> dans un cas quelconque (backcoverage).
+   * JUnit Test de la mï¿½thode <b>particleElectricField</b> dans un cas quelconque (backcoverage).
    */
   @Test
   public void sphereElectricFieldTest1a() 
@@ -255,12 +255,12 @@ public class SElectrostaticsTest {
     Assert.assertEquals(expected_2, SElectrostatics.sphereElectricField(r_p, R, Q2, r));
     
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void sphereElectricFieldTest1a()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void sphereElectricFieldTest1a()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>particleElectricField</b> dans un cas quelconque où r est à l'intérieur de la sphère (backcoverage).
+   * JUnit Test de la mï¿½thode <b>particleElectricField</b> dans un cas quelconque oï¿½ r est ï¿½ l'intï¿½rieur de la sphï¿½re (backcoverage).
    */
   @Test
   public void sphereElectricFieldTest1b() 
@@ -273,16 +273,16 @@ public class SElectrostaticsTest {
     
     double Q1 = 3.65e-6;
         
-    // La position r est à l'intérieur de la sphère.
+    // La position r est ï¿½ l'intï¿½rieur de la sphï¿½re.
     Assert.assertEquals(SVector3d.ZERO, SElectrostatics.sphereElectricField(r_p, R, Q1, r));
         
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void sphereElectricFieldTest1b()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void sphereElectricFieldTest1b()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>infiniteRodElectric</b> dans un cas quelconque (backcoverage).
+   * JUnit Test de la mï¿½thode <b>infiniteRodElectric</b> dans un cas quelconque (backcoverage).
    */
   @Test
   public void infiniteRodElectricFieldTest1a() 
@@ -300,12 +300,12 @@ public class SElectrostaticsTest {
     Assert.assertEquals(expected, SElectrostatics.infiniteRodElectricField(r_T, axis, lambda, r));
         
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void infiniteRodElectricFieldTest1a()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void infiniteRodElectricFieldTest1a()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>infiniteRodElectric</b> dans un cas quelconque où r est sur l'axe de la TRIUC (backcoverage).
+   * JUnit Test de la mï¿½thode <b>infiniteRodElectric</b> dans un cas quelconque oï¿½ r est sur l'axe de la TRIUC (backcoverage).
    */
   @Test
   public void infiniteRodElectricFieldTest1b() 
@@ -322,13 +322,13 @@ public class SElectrostaticsTest {
     Assert.assertEquals(SVector3d.ZERO, SElectrostatics.infiniteRodElectricField(r_T, axis, lambda, r));
         
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void infiniteRodElectricFieldTest1b()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void infiniteRodElectricFieldTest1b()");
     }
   }
     
   /**
-   * JUnit Test de la méthode <b>infinitePlateElectricField</b> dans un cas de l'exercice 1.9.2 : Le champ généré par deux PPIUC de charges différentes.
-   * Le calcul sera effectué pour valider le module du champ électrique.
+   * JUnit Test de la mï¿½thode <b>infinitePlateElectricField</b> dans un cas de l'exercice 1.9.2 : Le champ gï¿½nï¿½rï¿½ par deux PPIUC de charges diffï¿½rentes.
+   * Le calcul sera effectuï¿½ pour valider le module du champ ï¿½lectrique.
    */
   @Test
   public void infinitePlateElectricFieldTest1a() 
@@ -344,13 +344,13 @@ public class SElectrostaticsTest {
     Assert.assertEquals(338.8227, SElectrostatics.infinitePlateElectricField(r_P, n_z, sigma, r).modulus(), 1e-3);
         
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void infinitePlateElectricFieldTest1a()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void infinitePlateElectricFieldTest1a()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>infinitePlateElectricField</b> dans un cas de l'exercice 1.9.2 : Le champ généré par deux PPIUC de charges différentes.
-   * Le calcul sera effectué pour valider les orientations du champ électrique.
+   * JUnit Test de la mï¿½thode <b>infinitePlateElectricField</b> dans un cas de l'exercice 1.9.2 : Le champ gï¿½nï¿½rï¿½ par deux PPIUC de charges diffï¿½rentes.
+   * Le calcul sera effectuï¿½ pour valider les orientations du champ ï¿½lectrique.
    */
   @Test
   public void infinitePlateElectricFieldTest1b() 
@@ -378,12 +378,12 @@ public class SElectrostaticsTest {
     Assert.assertEquals(new SVector3d(0.0, 0.0, -E), SElectrostatics.infinitePlateElectricField(r_P, n_z, sigma*-1.0, r));
     
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void infinitePlateElectricFieldTest1a()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void infinitePlateElectricFieldTest1a()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>infinitePlateElectricField</b> dans un cas quelconque (backcoverage).
+   * JUnit Test de la mï¿½thode <b>infinitePlateElectricField</b> dans un cas quelconque (backcoverage).
    */
   @Test
   public void infinitePlateElectricFieldTest2a() 
@@ -401,12 +401,12 @@ public class SElectrostaticsTest {
     Assert.assertEquals(expected, SElectrostatics.infinitePlateElectricField(r_P, n, lambda, r));
         
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void infinitePlateElectricFieldTest2a()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void infinitePlateElectricFieldTest2a()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>infinitePlateElectricField</b> dans un cas quelconque où r est sur r_P de la PPIUC (backcoverage).
+   * JUnit Test de la mï¿½thode <b>infinitePlateElectricField</b> dans un cas quelconque oï¿½ r est sur r_P de la PPIUC (backcoverage).
    */
   @Test
   public void infinitePlateElectricFieldTest2b() 
@@ -423,12 +423,12 @@ public class SElectrostaticsTest {
     Assert.assertEquals(SVector3d.ZERO, SElectrostatics.infinitePlateElectricField(r_P, n, lambda, r));
         
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void infinitePlateElectricFieldTest2b()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void infinitePlateElectricFieldTest2b()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>infinitePlateElectricField</b> dans un cas quelconque où r est dans le plan de la PPIUC (backcoverage).
+   * JUnit Test de la mï¿½thode <b>infinitePlateElectricField</b> dans un cas quelconque oï¿½ r est dans le plan de la PPIUC (backcoverage).
    */
   @Test
   public void infinitePlateElectricFieldTest2c() 
@@ -450,13 +450,13 @@ public class SElectrostaticsTest {
     Assert.assertEquals(SVector3d.ZERO, SElectrostatics.infinitePlateElectricField(r_P, n, lambda, r));
         
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void infinitePlateElectricFieldTest2c()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void infinitePlateElectricFieldTest2c()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>finiteRodElectricFieldOutsideAxis</b> pour une tige aligné sur l'axe x 
-   * dont le point P est centré sur la <u>tige chargée positivement</u>.
+   * JUnit Test de la mï¿½thode <b>finiteRodElectricFieldOutsideAxis</b> pour une tige alignï¿½ sur l'axe x 
+   * dont le point P est centrï¿½ sur la <u>tige chargï¿½e positivement</u>.
    */
   @Test
   public void finiteRodElectricFieldOutsideAxisTest1a()
@@ -470,27 +470,27 @@ public class SElectrostaticsTest {
       
       SVector3d r = SVector3d.UNITARY_Y;
       
-      // L'angle pour délimité les extrémités A et B (45 degré).
+      // L'angle pour dï¿½limitï¿½ les extrï¿½mitï¿½s A et B (45 degrï¿½).
       double theta_A = Math.toRadians(45.0);
       double theta_B = Math.toRadians(-45.0);
     
-      // Module attendu nécessite uniquement la composante perpentidulaire du champ électrique.
+      // Module attendu nï¿½cessite uniquement la composante perpentidulaire du champ ï¿½lectrique.
       double E = SPhysics.k * lambda / 1.0 * (Math.sin(theta_A) - Math.sin(theta_B));
       
       SVector3d expected = SVector3d.UNITARY_Y.multiply(E);
       
-      // Validation de la méthode.
+      // Validation de la mï¿½thode.
       Assert.assertEquals(expected, SElectrostatics.finiteRodElectricFieldOutsideAxis(r_A, r_B, lambda, r));
       
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void finiteRodElectricFieldOutsideAxisTest1a()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void finiteRodElectricFieldOutsideAxisTest1a()");
     }
     
   }
   
   /**
-   * JUnit Test de la méthode <b>finiteRodElectricFieldOutsideAxis</b> pour une tige aligné sur l'axe x 
-   * dont le point P est centré sur la <u>tige chargée négativement</u>.
+   * JUnit Test de la mï¿½thode <b>finiteRodElectricFieldOutsideAxis</b> pour une tige alignï¿½ sur l'axe x 
+   * dont le point P est centrï¿½ sur la <u>tige chargï¿½e nï¿½gativement</u>.
    */
   @Test
   public void finiteRodElectricFieldOutsideAxisTest1b()
@@ -504,26 +504,26 @@ public class SElectrostaticsTest {
       
       SVector3d r = SVector3d.UNITARY_Y;
       
-      // L'angle pour délimité les extrémités A et B (45 degré).
+      // L'angle pour dï¿½limitï¿½ les extrï¿½mitï¿½s A et B (45 degrï¿½).
       double theta_A = Math.toRadians(45.0);
       double theta_B = Math.toRadians(-45.0);
     
-      // Module attendu nécessite uniquement la composante perpentidulaire du champ électrique.
+      // Module attendu nï¿½cessite uniquement la composante perpentidulaire du champ ï¿½lectrique.
       double E = Math.abs( SPhysics.k * lambda / 1.0 * (Math.sin(theta_A) - Math.sin(theta_B)) );
       
       SVector3d expected = SVector3d.UNITARY_Y.multiply(E).multiply(-1.0);
       
-      // Validation de la méthode.
+      // Validation de la mï¿½thode.
       Assert.assertEquals(expected, SElectrostatics.finiteRodElectricFieldOutsideAxis(r_A, r_B, lambda, r));
       
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void finiteRodElectricFieldOutsideAxisTest1b()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void finiteRodElectricFieldOutsideAxisTest1b()");
     }
     
   }
   
   /**
-   * JUnit Test de la méthode <b>finiteRodElectricFieldOutsideAxis</b> à partir d'un l'exercice A du chapitre 1.8b.
+   * JUnit Test de la mï¿½thode <b>finiteRodElectricFieldOutsideAxis</b> ï¿½ partir d'un l'exercice A du chapitre 1.8b.
    */
   @Test
   public void finiteRodElectricFieldOutsideAxisTest2()
@@ -556,16 +556,16 @@ public class SElectrostaticsTest {
       Assert.assertEquals(expected, SElectrostatics.finiteRodElectricFieldOutsideAxis(r_A, r_B, lambda, r));
       
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void finiteRodElectricFieldOutsideAxisTest1()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void finiteRodElectricFieldOutsideAxisTest1()");
     }
     
   }
   
   /**
-   * JUnit Test de la méthode <b>finiteRodElectricFieldOutsideAxis</b> avec une tige parallèle à l'axe y 
-   * où alpha_A est un angle positif et alpha_B est un angle négatif.
+   * JUnit Test de la mï¿½thode <b>finiteRodElectricFieldOutsideAxis</b> avec une tige parallï¿½le ï¿½ l'axe y 
+   * oï¿½ alpha_A est un angle positif et alpha_B est un angle nï¿½gatif.
    * 
-   * Dans cette situation, le point p est dans la <u>partie inférieure</u> de la <u>tige chargée positivement</u>.
+   * Dans cette situation, le point p est dans la <u>partie infï¿½rieure</u> de la <u>tige chargï¿½e positivement</u>.
    */
   @Test
   public void finiteRodElectricFieldOutsideAxisTest3a()
@@ -597,16 +597,16 @@ public class SElectrostaticsTest {
       Assert.assertEquals(expected, SElectrostatics.finiteRodElectricFieldOutsideAxis(r_A, r_B, lambda, r));
       
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void finiteRodElectricFieldOutsideAxisTest3a()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void finiteRodElectricFieldOutsideAxisTest3a()");
     }
     
   }
   
   /**
-   * JUnit Test de la méthode <b>finiteRodElectricFieldOutsideAxis</b> avec une tige parallèle à l'axe y 
-   * où alpha_A est un angle positif et alpha_B est un angle négatif.
+   * JUnit Test de la mï¿½thode <b>finiteRodElectricFieldOutsideAxis</b> avec une tige parallï¿½le ï¿½ l'axe y 
+   * oï¿½ alpha_A est un angle positif et alpha_B est un angle nï¿½gatif.
    * 
-   * Dans cette situation, le point p est dans la <u>partie supérieure</u> de la <u>tige chargée positivement</u>.
+   * Dans cette situation, le point p est dans la <u>partie supï¿½rieure</u> de la <u>tige chargï¿½e positivement</u>.
    */
   @Test
   public void finiteRodElectricFieldOutsideAxisTest3b()
@@ -638,16 +638,16 @@ public class SElectrostaticsTest {
       Assert.assertEquals(expected, SElectrostatics.finiteRodElectricFieldOutsideAxis(r_A, r_B, lambda, r));
       
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void finiteRodElectricFieldOutsideAxisTest3b()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void finiteRodElectricFieldOutsideAxisTest3b()");
     }
     
   }
   
   /**
-   * JUnit Test de la méthode <b>finiteRodElectricFieldOutsideAxis</b> avec une tige parallèle à l'axe y 
-   * où alpha_A est un angle positif et alpha_B est un angle négatif.
+   * JUnit Test de la mï¿½thode <b>finiteRodElectricFieldOutsideAxis</b> avec une tige parallï¿½le ï¿½ l'axe y 
+   * oï¿½ alpha_A est un angle positif et alpha_B est un angle nï¿½gatif.
    * 
-   * Dans cette situation, le point p est dans la <u>partie inférieure</u> de la <u>tige chargée négativement</u>.
+   * Dans cette situation, le point p est dans la <u>partie infï¿½rieure</u> de la <u>tige chargï¿½e nï¿½gativement</u>.
    */
   @Test
   public void finiteRodElectricFieldOutsideAxisTest3c()
@@ -678,16 +678,16 @@ public class SElectrostaticsTest {
       Assert.assertEquals(expected, SElectrostatics.finiteRodElectricFieldOutsideAxis(r_A, r_B, lambda, r));
       
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void finiteRodElectricFieldOutsideAxisTest3c()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void finiteRodElectricFieldOutsideAxisTest3c()");
     }
     
   }
   
   /**
-   * JUnit Test de la méthode <b>finiteRodElectricFieldOutsideAxis</b> avec une tige parallèle à l'axe y 
-   * où alpha_A est un angle positif et alpha_B est un angle négatif.
+   * JUnit Test de la mï¿½thode <b>finiteRodElectricFieldOutsideAxis</b> avec une tige parallï¿½le ï¿½ l'axe y 
+   * oï¿½ alpha_A est un angle positif et alpha_B est un angle nï¿½gatif.
    * 
-   * Dans cette situation, le point p est dans la <u>partie supérieure</u> de la <u>tige chargée négativement</u>.
+   * Dans cette situation, le point p est dans la <u>partie supï¿½rieure</u> de la <u>tige chargï¿½e nï¿½gativement</u>.
    */
   @Test
   public void finiteRodElectricFieldOutsideAxisTest3d()
@@ -719,13 +719,13 @@ public class SElectrostaticsTest {
       Assert.assertEquals(expected, SElectrostatics.finiteRodElectricFieldOutsideAxis(r_A, r_B, lambda, r));
       
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void finiteRodElectricFieldOutsideAxisTest3d()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void finiteRodElectricFieldOutsideAxisTest3d()");
     }  
   }
   
   /**
-   * JUnit Test de la méthode <b>finiteRodElectricFieldOutsideAxis</b> dans le cas d'une tige sur l'axe y 
-   * et on évalue le champ électique sur l'axe y. Ainsi, une exception devra être lancée.
+   * JUnit Test de la mï¿½thode <b>finiteRodElectricFieldOutsideAxis</b> dans le cas d'une tige sur l'axe y 
+   * et on ï¿½value le champ ï¿½lectique sur l'axe y. Ainsi, une exception devra ï¿½tre lancï¿½e.
    */
   @Test
   public void finiteRodElectricFieldOutsideAxisTest4()
@@ -740,20 +740,20 @@ public class SElectrostaticsTest {
       try {      
         
         SElectrostatics.finiteRodElectricFieldOutsideAxis(r_A, r_B, Q/0.15, r);
-        fail("Ce test est en échec, car le champ électrique sur l'axe de la tige n'est pas défini pour le champ électrique hors axe de la TRUC.");
+        fail("Ce test est en ï¿½chec, car le champ ï¿½lectrique sur l'axe de la tige n'est pas dï¿½fini pour le champ ï¿½lectrique hors axe de la TRUC.");
       
       }catch(SUndefinedFieldException e) {
-        // Le test est un succès.
+        // Le test est un succï¿½s.
       }
       
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void finiteRodElectricFieldOutsideAxisTest4()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void finiteRodElectricFieldOutsideAxisTest4()");
     }  
   }
   
   /**
-   * JUnit Test de la méthode <b>finiteRodElectricField</b> pour une tige alignée sur l'axe y où r est sur l'extrémité de la tige.
-   * selon les données de la <b>Situation A : Tirer avec une tige chargée</b>, mais en choisissant la position r = (0 cm, r_A, 0 cm).
+   * JUnit Test de la mï¿½thode <b>finiteRodElectricField</b> pour une tige alignï¿½e sur l'axe y oï¿½ r est sur l'extrï¿½mitï¿½ de la tige.
+   * selon les donnï¿½es de la <b>Situation A : Tirer avec une tige chargï¿½e</b>, mais en choisissant la position r = (0 cm, r_A, 0 cm).
    */
   @Test
   public void finiteRodElectricFieldTest1()
@@ -771,12 +771,12 @@ public class SElectrostaticsTest {
       Assert.assertEquals(SVector3d.ZERO, SElectrostatics.finiteRodElectricField(r_A, r_B, Q, r_B));
             
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void finiteRodElectricFieldTest1()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void finiteRodElectricFieldTest1()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>finiteRodElectricField</b> pour une tige alignée sur l'axe y où la longueur de la tige est nulle et r est sur la charge.
+   * JUnit Test de la mï¿½thode <b>finiteRodElectricField</b> pour une tige alignï¿½e sur l'axe y oï¿½ la longueur de la tige est nulle et r est sur la charge.
    */
   @Test
   public void finiteRodElectricFieldTest2a()
@@ -793,12 +793,12 @@ public class SElectrostaticsTest {
       Assert.assertEquals(SVector3d.ZERO, SElectrostatics.finiteRodElectricField(r_A, r_B, Q, r));
            
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void finiteRodElectricFieldTest2a()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void finiteRodElectricFieldTest2a()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>finiteRodElectricField</b> pour une tige alignée sur l'axe y où la longueur de la tige est nulle et r est sur l'axe y (Backcoverage).
+   * JUnit Test de la mï¿½thode <b>finiteRodElectricField</b> pour une tige alignï¿½e sur l'axe y oï¿½ la longueur de la tige est nulle et r est sur l'axe y (Backcoverage).
    */
   @Test
   public void finiteRodElectricFieldTest2b()
@@ -817,12 +817,12 @@ public class SElectrostaticsTest {
       Assert.assertEquals(expected, SElectrostatics.finiteRodElectricField(r_A, r_B, Q, r));
            
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void finiteRodElectricFieldTest2b()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void finiteRodElectricFieldTest2b()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>finiteRodElectricField</b> pour une tige alignée sur l'axe y où la longueur de la tige est nulle et r est quelconque (Backcoverage).
+   * JUnit Test de la mï¿½thode <b>finiteRodElectricField</b> pour une tige alignï¿½e sur l'axe y oï¿½ la longueur de la tige est nulle et r est quelconque (Backcoverage).
    */
   @Test
   public void finiteRodElectricFieldTest2c()
@@ -841,13 +841,13 @@ public class SElectrostaticsTest {
       Assert.assertEquals(expected, SElectrostatics.finiteRodElectricField(r_A, r_B, Q, r));
            
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void finiteRodElectricFieldTest2c()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void finiteRodElectricFieldTest2c()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>finiteRodElectricField</b> pour une tige alignée sur l'axe y dans le cas validé dans les notes de cours
-   * selon les données de la <b>Situation A : Tirer avec une tige chargée</b>. 
+   * JUnit Test de la mï¿½thode <b>finiteRodElectricField</b> pour une tige alignï¿½e sur l'axe y dans le cas validï¿½ dans les notes de cours
+   * selon les donnï¿½es de la <b>Situation A : Tirer avec une tige chargï¿½e</b>. 
    */
   @Test
   public void finiteRodElectricFieldTest3a()
@@ -859,19 +859,19 @@ public class SElectrostaticsTest {
       SVector3d r_B = new SVector3d(0.0, 20e-2, 0.0);
       SVector3d r = SVector3d.ORIGIN;
       
-      // Avec la précision du nombre k.
+      // Avec la prï¿½cision du nombre k.
       SVector3d expected = new SVector3d(0.0, 4493775.893684088, 0.0);
       
       Assert.assertEquals(expected, SElectrostatics.finiteRodElectricField(r_A, r_B, Q, r));
       
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void finiteRodElectricFieldTest3a()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void finiteRodElectricFieldTest3a()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>finiteRodElectricField</b> pour une tige alignée sur l'axe y dans le cas validé dans les notes de cours
-   * selon les données de la <b>Situation A : Tirer avec une tige chargée</b>, mais en choisissant la position r = (0 cm, 25 cm, 0 cm).
+   * JUnit Test de la mï¿½thode <b>finiteRodElectricField</b> pour une tige alignï¿½e sur l'axe y dans le cas validï¿½ dans les notes de cours
+   * selon les donnï¿½es de la <b>Situation A : Tirer avec une tige chargï¿½e</b>, mais en choisissant la position r = (0 cm, 25 cm, 0 cm).
    */
   @Test
   public void finiteRodElectricFieldTest3b()
@@ -883,19 +883,19 @@ public class SElectrostaticsTest {
       SVector3d r_B = new SVector3d(0.0, 20e-2, 0.0);
       SVector3d r = new SVector3d(0.0, 25e-2, 0.0);
       
-      // Avec la précision du nombre k.
+      // Avec la prï¿½cision du nombre k.
       SVector3d expected = new SVector3d(0.0, -4493775.893684088, 0.0);
       
       Assert.assertEquals(expected, SElectrostatics.finiteRodElectricField(r_A, r_B, Q, r));
       
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void finiteRodElectricFieldTest3b()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void finiteRodElectricFieldTest3b()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>finiteRodElectricField</b> pour une tige alignée sur l'axe y dans un cas où r est sur la tige.
-   * selon les données de la <b>Situation A : Tirer avec une tige chargée</b>, mais en choisissant la position r = (0 cm, 10 cm, 0 cm).
+   * JUnit Test de la mï¿½thode <b>finiteRodElectricField</b> pour une tige alignï¿½e sur l'axe y dans un cas oï¿½ r est sur la tige.
+   * selon les donnï¿½es de la <b>Situation A : Tirer avec une tige chargï¿½e</b>, mais en choisissant la position r = (0 cm, 10 cm, 0 cm).
    */
   @Test
   public void finiteRodElectricFieldTest3c()
@@ -911,13 +911,13 @@ public class SElectrostaticsTest {
       Assert.assertEquals(SElectrostatics.NO_ELECTRIC_FIELD, SElectrostatics.finiteRodElectricField(r_A, r_B, Q, r));
     
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void finiteRodElectricFieldTest3c()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void finiteRodElectricFieldTest3c()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>finiteRodElectricField</b> pour une tige alignée sur l'axe y où r est hors axe
-   * selon les données de la <b>Situation A : Tirer avec une tige chargée</b>, mais en choisissant la position r = (0 cm, 10 cm, 10 cm) (Backcoverage).
+   * JUnit Test de la mï¿½thode <b>finiteRodElectricField</b> pour une tige alignï¿½e sur l'axe y oï¿½ r est hors axe
+   * selon les donnï¿½es de la <b>Situation A : Tirer avec une tige chargï¿½e</b>, mais en choisissant la position r = (0 cm, 10 cm, 10 cm) (Backcoverage).
    */
   @Test
   public void finiteRodElectricFieldTest3d()
@@ -935,12 +935,12 @@ public class SElectrostaticsTest {
       Assert.assertEquals(expected, SElectrostatics.finiteRodElectricField(r_A, r_B, Q, r));
     
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void finiteRodElectricFieldTest3d()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void finiteRodElectricFieldTest3d()");
     }
   }
     
   /**
-   * JUnit Test de la méthode <b>finiteRodElectricField</b> avec la situation A du chapitre 1.8b.
+   * JUnit Test de la mï¿½thode <b>finiteRodElectricField</b> avec la situation A du chapitre 1.8b.
    */
   @Test
   public void finiteRodElectricFieldTest4()
@@ -959,12 +959,12 @@ public class SElectrostaticsTest {
       Assert.assertEquals(expected, SElectrostatics.finiteRodElectricField(r_A, r_B, Q, r));
       
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void finiteRodElectricFieldTest4()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void finiteRodElectricFieldTest4()");
     }
   }
   
   /**
-   * JUnit Test de la méthode <b>finiteRodElectricField</b> pour une tige quelconque en une position quelconque (Backcoverage).
+   * JUnit Test de la mï¿½thode <b>finiteRodElectricField</b> pour une tige quelconque en une position quelconque (Backcoverage).
    */
   @Test
   public void finiteRodElectricFieldTest5()
@@ -983,7 +983,7 @@ public class SElectrostaticsTest {
       Assert.assertEquals(expected, SElectrostatics.finiteRodElectricField(r_A, r_B, Q, r));
       
     }catch(SNoImplementationException e){
-      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectué : public void finiteRodElectricFieldTest5()");
+      SLog.logWriteLine("SElectrostaticsTest ---> Test non effectuï¿½ : public void finiteRodElectricFieldTest5()");
     }
   }
   
